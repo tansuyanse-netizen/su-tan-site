@@ -1,0 +1,37 @@
+---
+// Use in .mdx case studies: <Figure src="/images/work/x.png" alt="..." caption="..." />
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  wide?: boolean;
+}
+const { src, alt, caption, wide = false } = Astro.props;
+---
+
+<figure class:list={['figure', { 'figure--wide': wide }]}>
+  <img src={src} alt={alt} loading="lazy" decoding="async" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: var(--space-6) 0;
+  }
+  .figure img {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+  }
+  @media (min-width: 1000px) {
+    .figure--wide {
+      margin-inline: -8%;
+    }
+  }
+</style>

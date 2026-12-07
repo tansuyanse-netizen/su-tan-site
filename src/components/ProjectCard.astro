@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+const { entry } = Astro.props;
+const { title, description, tags, image, imageAlt, github, demo } = entry.data;
+---
+
+<article class="project-card">
+  {
+    image ? (
+      <img class="project-card__image" src={image} alt={imageAlt ?? ''} width="1200" height="750" loading="lazy" decoding="async" />
+    ) : (
+      <div class="project-card__image project-card__image--placeholder" aria-hidden="true">
+        <span>{title}</span>
+      </div>
+    )
+  }
+  <div class="project-card__body">
+    <h2 class="project-card__title">{title}</h2>
+    <p class="project-card__description">{description}</p>
+    <Tags tags={tags} label="Tech" />
+    {
+      (github || demo) && (
+        <div class="project-card__actions">
+          {github && (
+            <a class="button" href={github} rel="noopener">
+              GitHub<span class="visually-hidden"> repository for {title}</span>
+            </a>
+          )}
+          {demo && (
+            <a class="button button--solid" href={demo} rel="noopener">
+              Live demo<span class="visually-hidden"> of {title}</span>
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .project-card__image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .project-card__image--placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-size: var(--font-size-xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+    text-align: center;
+    padding: var(--space-5);
+  }
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    flex: 1;
+  }
+  .project-card__title {
+    font-size: var(--font-size-lg);
+    margin: 0;
+  }
+  .project-card__description {
+    color: var(--color-muted);
+    margin: 0;
+    flex: 1;
+  }
+  .project-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+</style>

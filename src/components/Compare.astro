@@ -1,0 +1,72 @@
+---
+// Use in .mdx case studies:
+// <Compare leftLabel="Before" rightLabel="After">
+//   <div slot="left">...</div>
+//   <div slot="right">...</div>
+// </Compare>
+interface Props {
+  leftLabel?: string;
+  rightLabel?: string;
+  caption?: string;
+}
+const { leftLabel = 'Before', rightLabel = 'After', caption } = Astro.props;
+---
+
+<figure class="compare">
+  <div class="compare__grid">
+    <div class="compare__panel">
+      <p class="compare__label">{leftLabel}</p>
+      <slot name="left" />
+    </div>
+    <div class="compare__panel compare__panel--right">
+      <p class="compare__label">{rightLabel}</p>
+      <slot name="right" />
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .compare {
+    margin: var(--space-6) 0;
+  }
+  .compare__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .compare__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .compare__panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    font-size: var(--font-size-sm);
+  }
+  .compare__panel--right {
+    border-color: var(--color-accent);
+  }
+  .compare__panel :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .compare__label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-3);
+  }
+  .compare__panel--right .compare__label {
+    color: var(--color-accent);
+  }
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { getCvSections } from '../data/content';
+
+const sections = await Promise.all(
+  (await getCvSections()).map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+---
+
+<BaseLayout title="CV" description="CV of Su Tan: AI product strategy and development, computational linguistics. Experience at Equitech and YuLife; MA Linguistics at UCL.">
+  <div class="container page cv">
+    <header class="cv__header">
+      <h1>{site.name}</h1>
+      <p class="cv__tagline">{site.tagline}</p>
+      <p class="cv__location">{site.location}</p>
+      <a class="button button--solid" href={site.cvPdf} download>
+        Download CV (PDF)
+      </a>
+    </header>
+
+    {
+      sections.map(({ entry, Content }) => (
+        <section class="cv__section" aria-labelledby={`cv-${entry.id}`}>
+          <h2 id={`cv-${entry.id}`}>{entry.data.title}</h2>
+          <div class="prose">
+            <Content />
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .cv {
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+  }
+  .cv__header {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .cv__header h1 {
+    margin-bottom: var(--space-2);
+  }
+  .cv__tagline {
+    font-size: var(--font-size-lg);
+    font-weight: var(--weight-medium);
+    margin-bottom: var(--space-1);
+  }
+  .cv__location {
+    color: var(--color-muted);
+    margin-bottom: var(--space-5);
+  }
+  .cv__section {
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .cv__section:last-of-type {
+    border-bottom: 0;
+  }
+  .cv__section h2 {
+    font-size: var(--font-size-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-5);
+  }
+  .cv__section .prose :global(h3) {
+    font-size: var(--font-size-base);
+    margin: var(--space-6) 0 var(--space-1);
+  }
+  .cv__section .prose :global(h3:first-child) {
+    margin-top: 0;
+  }
+  .cv__section .prose :global(h3 + p) {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+    margin-bottom: var(--space-3);
+  }
+  .cv__section .prose :global(li) {
+    font-size: var(--font-size-sm);
+  }
+</style>

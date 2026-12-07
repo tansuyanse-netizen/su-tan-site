@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../data/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Side projects and technical builds by Su Tan: creative coding, NLP and computational linguistics.">
+  <div class="container page">
+    <header class="page-intro">
+      <h1>Projects</h1>
+      <p>Side projects and technical builds.</p>
+    </header>
+    <div class="card-grid">
+      {projects.map((entry) => <ProjectCard entry={entry} />)}
+    </div>
+  </div>
+</BaseLayout>

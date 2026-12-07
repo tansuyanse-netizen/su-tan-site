@@ -1,0 +1,40 @@
+---
+// Use in .mdx case studies: <PullQuote cite="Clinician, discovery interview">Quote text</PullQuote>
+interface Props {
+  cite?: string;
+}
+const { cite } = Astro.props;
+---
+
+<figure class="pull-quote">
+  <blockquote>
+    <slot />
+  </blockquote>
+  {cite && <figcaption>— {cite}</figcaption>}
+</figure>
+
+<style>
+  .pull-quote {
+    margin: var(--space-7) 0;
+    padding-left: var(--space-5);
+    border-left: 3px solid var(--color-accent);
+  }
+  .pull-quote blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--font-size-xl);
+    line-height: 1.35;
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+  }
+  .pull-quote blockquote :global(p) {
+    margin: 0;
+  }
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+  }
+</style>

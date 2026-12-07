@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getWork } from '../../data/content';
+
+const work = await getWork();
+---
+
+<BaseLayout title="Work" description="Case studies by Su Tan: AI evaluation and safety, conversational AI, product design and UX.">
+  <div class="container page">
+    <header class="page-intro">
+      <h1>Work</h1>
+      <p>Selected case studies in AI product, safety and user experience.</p>
+    </header>
+    <div class="card-grid">
+      {work.map((entry) => <WorkCard entry={entry} />)}
+    </div>
+  </div>
+</BaseLayout>

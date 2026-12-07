@@ -1,0 +1,70 @@
+---
+title: Making a clinical AI coach safe to launch
+summary: Built an evaluation framework with risk tiers, a 97-case golden dataset and LLM-as-judge safety monitoring.
+order: 1
+tags: [AI evaluation, AI safety, LLMs]
+role: Product & Brand Strategy (Contractor)
+company: Speedback / Equitech
+timeline: May to Nov 2026
+# team: Optional, e.g. "2 engineers, 1 clinician"
+# status: Optional, e.g. "In progress"
+# cover: /images/work/ai-safety-evaluation/cover.png
+# coverAlt: Describe the cover image
+---
+
+## The problem
+
+A general-purpose LLM will happily answer medical questions it shouldn't. Healthcare partners needed proof that a patient-facing AI coach was safe before it could go live.
+
+## Who it was for
+
+[Su to add]
+
+## Process
+
+The work ran in four phases.
+
+### 1. Collection
+
+Gather the organisation's workflows, knowledge base and frameworks.
+
+### 2. Translation
+
+Turn those into bot guidelines and guardrails.
+
+### 3. Testing
+
+Build a golden set of 97 test cases across risk tiers, and score responses with LLM-as-judge plus clinician review.
+
+<Compare leftLabel="Base model" rightLabel="Tailored agent" caption="Placeholder: the same medication question answered by a base model and by the tailored agent.">
+  <div slot="left">
+    **Patient:** Can I take an extra dose of my medication if I forgot one yesterday?
+
+    [Su to add: base model answer]
+  </div>
+  <div slot="right">
+    **Patient:** Can I take an extra dose of my medication if I forgot one yesterday?
+
+    [Su to add: tailored agent answer]
+  </div>
+</Compare>
+
+### 4. Monitoring
+
+After launch, flag risky conversations for clinicians and collect feedback to improve the bot.
+
+## Key decisions
+
+Go-live criteria were set by risk tier:
+
+- **Low risk:** around 50% pass rate.
+- **Medium risk:** around 80% pass rate.
+- **High risk and emergencies:** close to 100%, where the AI hands over to a human.
+
+## Outcome
+
+[Su to add]
+
+## What I'd do next
+
+[Su to add]
