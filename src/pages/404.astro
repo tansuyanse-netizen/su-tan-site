@@ -1,10 +1,11 @@
 ---
+import { withBase } from '../data/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" description="This page doesn’t exist.">
   <div class="container page reading">
     <h1>Page not found</h1>
-    <p>That page doesn’t exist. Try the <a href="/">home page</a>.</p>
+    <p>That page doesn’t exist. Try the <a href={withBase('/')}>home page</a>.</p>
   </div>
 </BaseLayout>

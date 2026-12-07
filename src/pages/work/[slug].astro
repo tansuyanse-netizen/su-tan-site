@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../data/url';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Tags from '../../components/Tags.astro';
@@ -29,7 +30,7 @@ const facts = [
 <BaseLayout title={title} description={summary} image={cover}>
   <article class="container page case-study">
     <header class="case-study__header">
-      <p class="eyebrow"><a href="/work">Work</a></p>
+      <p class="eyebrow"><a href={withBase('/work/')}>Work</a></p>
       <h1>{title}</h1>
       <p class="case-study__summary">{summary}</p>
       {
@@ -47,7 +48,7 @@ const facts = [
       <Tags tags={tags} />
     </header>
 
-    {cover && <img class="case-study__cover" src={cover} alt={coverAlt ?? ''} />}
+    {cover && <img class="case-study__cover" src={withBase(cover)} alt={coverAlt ?? ''} />}
 
     <div class="prose">
       <Content components={mdxComponents} />
@@ -57,7 +58,7 @@ const facts = [
       next && next.id !== entry.id && (
         <nav class="next" aria-label="Next case study">
           <p class="eyebrow">Next case study</p>
-          <a href={`/work/${next.id}`}>
+          <a href={withBase(`/work/${next.id}/`)}>
             {next.data.title} <span aria-hidden="true">→</span>
           </a>
         </nav>

@@ -3,10 +3,14 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// Change this to your custom domain once you have one.
-export const SITE_URL = 'https://su-tan-site.vercel.app';
+// GitHub Pages project site: https://tansuyanse-netizen.github.io/su-tan-site/
+// For a custom domain, set SITE_URL=https://example.com and BASE_PATH=/ (or change the defaults).
+const site = process.env.SITE_URL ?? 'https://tansuyanse-netizen.github.io';
+const base = process.env.BASE_PATH ?? '/su-tan-site';
 
 export default defineConfig({
-  site: SITE_URL,
+  site,
+  base,
+  trailingSlash: 'always',
   integrations: [mdx(), sitemap()],
 });

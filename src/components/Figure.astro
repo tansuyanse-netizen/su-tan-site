@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../data/url';
 // Use in .mdx case studies: <Figure src="/images/work/x.png" alt="..." caption="..." />
 interface Props {
   src: string;
@@ -10,7 +11,7 @@ const { src, alt, caption, wide = false } = Astro.props;
 ---
 
 <figure class:list={['figure', { 'figure--wide': wide }]}>
-  <img src={src} alt={alt} loading="lazy" decoding="async" />
+  <img src={withBase(src)} alt={alt} loading="lazy" decoding="async" />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
