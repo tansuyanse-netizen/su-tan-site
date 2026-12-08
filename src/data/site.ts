@@ -9,9 +9,8 @@ export const site = {
   cvPdf: '/su-tan-cv.pdf',
   ogImage: '/og.png',
   links: {
-    // TODO(Su): replace the two placeholders below.
     email: 'tansuyanse@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/your-profile',
+    linkedin: 'https://www.linkedin.com/in/su-tan-473375196/',
     github: 'https://github.com/tansuyanse-netizen',
   },
 };
