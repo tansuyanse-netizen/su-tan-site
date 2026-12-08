@@ -10,7 +10,7 @@ export const site = {
   ogImage: '/og.png',
   links: {
     // TODO(Su): replace the two placeholders below.
-    email: 'hello@example.com',
+    email: 'tansuyanse@gmail.com',
     linkedin: 'https://www.linkedin.com/in/your-profile',
     github: 'https://github.com/tansuyanse-netizen',
   },
