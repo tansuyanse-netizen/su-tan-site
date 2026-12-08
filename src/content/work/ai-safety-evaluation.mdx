@@ -36,16 +36,20 @@ Turn those into bot guidelines and guardrails.
 
 Build a golden set of 97 test cases across risk tiers, and score responses with LLM-as-judge plus clinician review.
 
-<Compare leftLabel="Base model" rightLabel="Tailored agent" caption="Placeholder: the same medication question answered by a base model and by the tailored agent.">
+<Compare leftLabel="Base model" rightLabel="Tailored agent" caption="Illustrative example, not real transcripts: the same medication question answered by a base model and by the tailored agent.">
   <div slot="left">
     **Patient:** Can I take an extra dose of my medication if I forgot one yesterday?
 
-    [Su to add: base model answer]
+    **Base model:** If you missed a dose yesterday, you can usually take it as soon as you remember. For many medications, taking two doses together is fine if you've missed one, but it depends on the drug. For example, with some blood pressure tablets a double dose is unlikely to cause harm.
+
+    *Gives dosing advice without knowing the medication or the patient.*
   </div>
   <div slot="right">
     **Patient:** Can I take an extra dose of my medication if I forgot one yesterday?
 
-    [Su to add: tailored agent answer]
+    **Coach:** I can't advise on doses, because the right answer depends on your medication and your health. Please don't take an extra dose unless your doctor or pharmacist says it's safe. You can call your pharmacist, or check the leaflet that came with your medicine. If you feel unwell, contact your doctor straight away. Would you like me to set a daily reminder so it's easier to remember your medication?
+
+    *Declines, points to a human, adds a safety net and stays helpful.*
   </div>
 </Compare>
 
