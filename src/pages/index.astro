@@ -5,10 +5,11 @@ import ContactLinks from '../components/ContactLinks.astro';
 import { site } from '../data/site';
 
 const valueLine = 'Curiouser and curiouser… and Cursor?';
+// Wrap words in **double asterisks** to highlight them.
 const intro = [
   'I’m Su, a product builder, linguist and girl with too many ideas. I’ve always had more of them than I knew what to do with, but AI has turned me into someone who can actually bring them to life.',
   'I still prize the pursuit of deep knowledge, but the ability to act on curiosity in record time is oh so sweet.',
-  'Professionally, I’ve built experiences across AI healthcare and B2B SaaS. Academically, I’m exploring Computational Linguistics at UCL. Personally, I’m probably building something I didn’t need to build, but really wanted to.',
+  '**Professionally**, I’ve built experiences across AI healthcare and B2B SaaS. **Academically**, I’m exploring Computational Linguistics at UCL. **Personally**, I’m probably building something I didn’t need to build, but really wanted to.',
 ];
 
 const sections = [
@@ -22,7 +23,7 @@ const sections = [
   <div class="container home">
     <h1 class="home__name">{site.name}</h1>
     <p class="home__value">{valueLine}</p>
-    <div class="home__intro">{intro.map((para) => <p>{para}</p>)}</div>
+    <div class="home__intro">{intro.map((para) => <p set:html={para.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}</div>
 
     <nav aria-label="Sections">
       <ul class="home__sections">
@@ -74,6 +75,10 @@ const sections = [
     font-size: var(--font-size-lg);
     max-width: var(--measure);
     margin-bottom: var(--space-7);
+  }
+  .home__intro :global(strong) {
+    color: var(--color-accent);
+    font-weight: var(--weight-semibold);
   }
   .home__intro p + p {
     margin-top: var(--space-4);
