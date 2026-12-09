@@ -1,6 +1,6 @@
 ---
 import { withBase } from '../data/url';
-import type { CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import Tags from './Tags.astro';
 
 interface Props {
@@ -8,6 +8,8 @@ interface Props {
 }
 const { entry } = Astro.props;
 const { title, description, tags, image, imageAlt, github, demo } = entry.data;
+const { Content } = await render(entry);
+const hasBody = Boolean(entry.body?.trim());
 ---
 
 <article class="project-card">
@@ -23,6 +25,14 @@ const { title, description, tags, image, imageAlt, github, demo } = entry.data;
   <div class="project-card__body">
     <h2 class="project-card__title">{title}</h2>
     <p class="project-card__description">{description}</p>
+    {
+      hasBody && (
+        <div class="project-card__more">
+          <Content />
+        </div>
+      )
+    }
+    <div class="project-card__spacer"></div>
     <Tags tags={tags} label="Tech" />
     {
       (github || demo) && (
@@ -83,6 +93,14 @@ const { title, description, tags, image, imageAlt, github, demo } = entry.data;
   .project-card__description {
     color: var(--color-muted);
     margin: 0;
+  }
+  .project-card__more :global(p) {
+    margin: 0;
+  }
+  .project-card__more :global(p + p) {
+    margin-top: var(--space-3);
+  }
+  .project-card__spacer {
     flex: 1;
   }
   .project-card__actions {

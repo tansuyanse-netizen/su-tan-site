@@ -88,7 +88,7 @@ Use `<Figure>` for images rather than plain Markdown `![alt](/images/...)`: `<Fi
 
 ## Add a project
 
-Copy a file in `src/content/projects/` and edit the frontmatter. Projects have no page body.
+Copy a file in `src/content/projects/` and edit the frontmatter. Any text below the frontmatter is optional and shows on the card under the description.
 
 ```yaml
 ---
