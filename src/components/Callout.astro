@@ -1,0 +1,43 @@
+---
+// Use in .mdx case studies: <Callout href="https://..." linkText="View it">Text</Callout>
+// External links open in a new tab.
+interface Props {
+  href?: string;
+  linkText?: string;
+}
+const { href, linkText } = Astro.props;
+const external = href?.startsWith('http');
+---
+
+<aside class="callout">
+  <slot />
+  {
+    href && linkText && (
+      <a href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
+        {linkText}
+        {external && (
+          <>
+            <span aria-hidden="true"> ↗</span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </>
+        )}
+      </a>
+    )
+  }
+</aside>
+
+<style>
+  .callout {
+    margin: 0 0 var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-accent-soft);
+    border-radius: var(--radius);
+    font-size: var(--font-size-sm);
+  }
+  .callout :global(p) {
+    margin: 0 0 var(--space-2);
+  }
+  .callout a {
+    font-weight: var(--weight-semibold);
+  }
+</style>
