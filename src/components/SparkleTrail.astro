@@ -1,0 +1,115 @@
+<canvas class="sparkle-trail" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.sparkle-trail');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  type Sparkle = { x: number; y: number; vx: number; vy: number; size: number; spin: number; angle: number; age: number; life: number; colour: string };
+
+  if (canvas && finePointer.matches && !reducedMotion.matches) {
+    const ctx = canvas.getContext('2d')!;
+    const colours = getComputedStyle(document.documentElement)
+      .getPropertyValue('--sparkle-colours')
+      .split(',')
+      .map((c) => c.trim())
+      .filter(Boolean);
+    const sparkles: Sparkle[] = [];
+    let last = { x: -1, y: -1 };
+    let running = false;
+    let prevTime = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawStar = (s: Sparkle) => {
+      const t = s.age / s.life;
+      const r = s.size * (1 - t);
+      ctx.save();
+      ctx.globalAlpha = 1 - t * t;
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.angle);
+      ctx.fillStyle = s.colour;
+      const w = r * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(w, -w, r, 0);
+      ctx.quadraticCurveTo(w, w, 0, r);
+      ctx.quadraticCurveTo(-w, w, -r, 0);
+      ctx.quadraticCurveTo(-w, -w, 0, -r);
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const tick = (time: number) => {
+      const dt = Math.min(time - prevTime, 50);
+      prevTime = time;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.age += dt;
+        if (s.age >= s.life) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.vy += 0.0004 * dt;
+        s.angle += s.spin * dt;
+        drawStar(s);
+      }
+      if (sparkles.length) requestAnimationFrame(tick);
+      else running = false;
+    };
+
+    const spawn = (x: number, y: number) => {
+      sparkles.push({
+        x: x + (Math.random() - 0.5) * 8,
+        y: y + (Math.random() - 0.5) * 8,
+        vx: (Math.random() - 0.5) * 0.08,
+        vy: (Math.random() - 0.3) * 0.06,
+        size: 6 + Math.random() * 7,
+        spin: (Math.random() - 0.5) * 0.01,
+        angle: Math.random() * Math.PI,
+        age: 0,
+        life: 500 + Math.random() * 400,
+        colour: colours[Math.floor(Math.random() * colours.length)] ?? '#4b2142',
+      });
+      if (sparkles.length > 80) sparkles.shift();
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        if (Math.hypot(e.clientX - last.x, e.clientY - last.y) < 12) return;
+        last = { x: e.clientX, y: e.clientY };
+        spawn(e.clientX, e.clientY);
+        if (Math.random() < 0.4) spawn(e.clientX, e.clientY);
+        if (!running) {
+          running = true;
+          prevTime = performance.now();
+          requestAnimationFrame(tick);
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>
+
+<style>
+  .sparkle-trail {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+  }
+</style>

@@ -12,6 +12,8 @@
   --color-accent-hover: #6b3060;
   --color-accent-soft: #f2eaf0;
   --color-on-accent: #ffffff;
+  /* Cursor sparkle trail: comma-separated colours */
+  --sparkle-colours: #4b2142, #8a4b7d, #d9a441, #e7b6d6;
 
   /* Type */
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
