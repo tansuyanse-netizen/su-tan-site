@@ -3,8 +3,8 @@ title: A Dozen Rabbits
 description: A living watercolour meadow where every rabbit carries an idea. Catch one, share your own and see what grows.
 order: 1
 tags: [TypeScript, Creative coding]
-image: /images/projects/a-dozen-rabbits.png
-imageAlt: A watercolour meadow with rabbits scattered across the grass.
+image: /images/projects/a-dozen-rabbits.webp
+imageAlt: A hand-painted watercolour meadow under a blue sky, with five rabbits hopping and resting among flowers and burrows.
 github: https://github.com/tansuyanse-netizen/a-dozen-rabbits
 demo: https://tansuyanse-netizen.github.io/a-dozen-rabbits/
 ---
